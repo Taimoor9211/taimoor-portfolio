@@ -181,11 +181,11 @@ const Navbar = () => {
                     "w-full text-left py-4 px-6 rounded-2xl transition-all duration-500 group relative overflow-hidden transform hover:scale-102",
                     activeSection === item.id
                       ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-xl shadow-purple-500/40 scale-102"
-                      : "text-gray-300 hover:bg-gradient-to-r hover:from-purple-600/30 hover:to-indigo-600/30 hover:text-white"
+                      : "text-gray-300 hover:bg-gradient-to-r hover:from-purple-600/30 hover:to-indigo-600/30 hover:text-white",
+                    isOpen && "animate-[slideInLeft_0.6s_ease-out]"
                   )}
                   style={{
-                    animationDelay: `${index * 150}ms`,
-                    animation: isOpen ? `slideInLeft 0.6s ease-out ${index * 150}ms both` : ''
+                    animationDelay: `${index * 150}ms`
                   }}
                 >
                   <span className="relative z-10 font-medium text-base">{item.label}</span>
@@ -227,20 +227,6 @@ const Navbar = () => {
           </div>
         </div>
       </div>
-
-      {/* Custom styles for animations */}
-      <style jsx>{`
-        @keyframes slideInLeft {
-          from {
-            opacity: 0;
-            transform: translateX(-30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-      `}</style>
     </nav>
   );
 };
