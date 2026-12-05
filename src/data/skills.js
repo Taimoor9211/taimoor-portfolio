@@ -31,6 +31,7 @@ import vercelLogo from "../assets/images/tech/vercel.png";
 export const skillCategories = [
   {
     title: "Frontend",
+    blurb: "Fast, responsive interfaces built with modern React tooling.",
     skills: [
       { name: "React JS", logo: reactjsLogo },
       { name: "Redux", logo: reduxLogo },
@@ -45,6 +46,7 @@ export const skillCategories = [
   },
   {
     title: "Backend",
+    blurb: "APIs, authentication and server logic that scale.",
     skills: [
       { name: "Node JS", logo: nodejsLogo },
       { name: "Express JS", logo: expressjsLogo },
@@ -55,6 +57,7 @@ export const skillCategories = [
   },
   {
     title: "Database",
+    blurb: "Relational and NoSQL data, modelled to last.",
     skills: [
       { name: "MongoDB", logo: mongodbLogo },
       { name: "PostgreSQL", logo: postgreLogo },
@@ -64,6 +67,7 @@ export const skillCategories = [
   },
   {
     title: "Mobile",
+    blurb: "Cross‑platform apps from a single codebase.",
     skills: [
       { name: "Flutter", logo: flutterLogo },
       { name: "Firebase Auth", logo: firebaseLogo },
@@ -71,6 +75,7 @@ export const skillCategories = [
   },
   {
     title: "DevOps & Tools",
+    blurb: "Version control, API testing, design and one‑click deploys.",
     skills: [
       { name: "Git", logo: gitLogo },
       { name: "GitHub", logo: githubLogo },
@@ -83,6 +88,7 @@ export const skillCategories = [
   },
   {
     title: "Languages",
+    blurb: "The fundamentals behind everything I build.",
     skills: [
       { name: "JavaScript", logo: javascriptLogo },
       { name: "TypeScript", logo: typescriptLogo },
@@ -100,7 +106,7 @@ export const allSkills = Array.from(
   new Map(skillCategories.flatMap((c) => c.skills).map((s) => [s.logo, s])).values()
 );
 
-// The MERN core shown in the featured skills card
+// The MERN core shown in the skills section
 export const coreStack = [
   { letter: "M", name: "MongoDB", logo: mongodbLogo },
   { letter: "E", name: "Express", logo: expressjsLogo },

@@ -60,6 +60,14 @@
     background-size: 26px 26px;
   }
 
+  /* Scrollable row without a visible scrollbar (e.g. the skills tabs on phones) */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .mask-fade-x {
     mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
   }
