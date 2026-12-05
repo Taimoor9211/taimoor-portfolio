@@ -9,20 +9,21 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
 };
 
-/** Text side of the open (glass) project card: category, title, description, tags and links. */
-const ProjectDetails = ({ project, index, total, compact = false }) => (
+/** Text side of the open project card: category, title, description, tags and links. */
+const ProjectDetails = ({ project, index, total, compact = false, tight = false }) => (
   <motion.div
     initial="hidden"
     animate="show"
     variants={{ show: { transition: { staggerChildren: 0.07, delayChildren: 0.25 } } }}
-    className={cn("flex h-full flex-col text-white", compact ? "p-5" : "px-7 py-8 xl:px-9 xl:py-10")}
+    className={cn("flex h-full flex-col text-white", compact ? "p-5" : tight ? "py-6 pl-6 pr-1" : "py-8 pl-7 pr-2 xl:py-10 xl:pl-9")}
   >
-    <motion.div variants={item} className="flex items-center justify-between gap-3">
+    <motion.div variants={item} className={cn("flex items-center justify-between gap-3", compact && "pr-20")}>
       <span className="flex min-w-0 items-center gap-2 truncate whitespace-nowrap rounded-full border border-white/30 bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] min-[360px]:text-[11px] min-[360px]:tracking-[0.14em]">
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
         {project.category}
       </span>
-      <span className="shrink-0 whitespace-nowrap font-display text-sm tracking-wider">
+      {/* on phones the seam badge sits here; the big outlined number shows the index instead */}
+      <span className={cn("shrink-0 whitespace-nowrap font-display text-sm tracking-wider", compact && "hidden")}>
         {String(index + 1).padStart(2, "0")} <span className="text-white/55">/ {String(total).padStart(2, "0")}</span>
       </span>
     </motion.div>
@@ -31,13 +32,13 @@ const ProjectDetails = ({ project, index, total, compact = false }) => (
       variants={item}
       className={cn(
         "font-display uppercase leading-[0.95] drop-shadow-[0_4px_18px_rgba(120,30,0,0.25)]",
-        compact ? "mt-3 text-[2rem]" : "mt-6 text-[clamp(2.4rem,3.6vw,3.8rem)]"
+        compact ? "mt-3 text-[2rem]" : tight ? "mt-4 text-[2.5rem]" : "mt-6 text-[clamp(2.4rem,3.6vw,3.8rem)]"
       )}
     >
       {project.title}
     </motion.h3>
 
-    <motion.span variants={item} aria-hidden className={cn("block h-px w-16 bg-white/50", compact ? "mt-3" : "mt-5")} />
+    <motion.span variants={item} aria-hidden className={cn("block h-px w-16 bg-white/50", compact || tight ? "mt-3" : "mt-5")} />
 
     <motion.p
       variants={item}
@@ -45,13 +46,15 @@ const ProjectDetails = ({ project, index, total, compact = false }) => (
         "text-white/90",
         compact
           ? "mt-3 line-clamp-3 text-[15px] leading-relaxed"
-          : "mt-5 font-serif text-[clamp(1.25rem,1.7vw,1.6rem)] leading-snug"
+          : tight
+            ? "mt-4 line-clamp-4 font-serif text-lg leading-snug"
+            : "mt-5 font-serif text-[clamp(1.15rem,1.5vw,1.45rem)] leading-snug"
       )}
     >
       {compact ? project.description : <>&ldquo;{project.description}&rdquo;</>}
     </motion.p>
 
-    <motion.ul variants={item} className={cn("flex flex-wrap gap-2", compact ? "mt-3" : "mt-6")}>
+    <motion.ul variants={item} className={cn("flex flex-wrap gap-2", compact || tight ? "mt-3" : "mt-6")}>
       {project.tags.map((tag) => (
         <li key={tag} className="rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-medium text-white/90">
           {tag}
