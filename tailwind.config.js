@@ -1,24 +1,37 @@
-// tailwind.config.js
+import { colors, shadows, fonts } from "./src/theme/theme.js";
+
+/**
+ * All colours, shadows and fonts come from src/theme — edit them there.
+ * @type {import('tailwindcss').Config}
+ */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
+    container: {
+      center: true,
+      padding: { DEFAULT: "1.25rem", sm: "1.5rem", lg: "2rem" },
+      screens: { "2xl": "1200px" },
+    },
     extend: {
+      colors,
+      fontFamily: fonts,
+      boxShadow: shadows,
       keyframes: {
-        blob: {
-          '0%': { transform: 'scale(1)' },
-          '33%': { transform: 'scale(1.2)' },
-          '66%': { transform: 'scale(0.8)' },
-          '100%': { transform: 'scale(1)' },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+        "spin-slow": {
+          to: { transform: "rotate(360deg)" },
+        },
+        ping: {
+          "75%, 100%": { transform: "scale(2.2)", opacity: "0" },
         },
       },
       animation: {
-        blob: 'blob 10s infinite',
-      },
-      backgroundImage: {
-        'skills-gradient': 'linear-gradient(38.73deg, rgba(204, 0, 187, 0.15) 0%, rgba(201, 32, 184, 0) 50%), linear-gradient(141.27deg, rgba(0, 70, 209, 0) 50%, rgba(0, 70, 209, 0.15) 100%)',
+        marquee: "marquee 40s linear infinite",
+        "spin-slow": "spin-slow 18s linear infinite",
+        ping: "ping 1.6s cubic-bezier(0,0,0.2,1) infinite",
       },
     },
   },

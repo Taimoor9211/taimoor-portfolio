@@ -1,34 +1,38 @@
-import React from "react";
-import Navbar from "./components/Navbar/Navbar";
-import About from "./components/About/About";
-import Skills from "./components/Skills/Skills";
-import Experience from "./components/Experience/Experience";
-import Work from "./components/Work/Work";
-import Education from "./components/Education/Education";
-import Contact from "./components/Contact/Contact";
-import Footer from "./components/Footer/Footer";
-import BlurBlob from './components/BlurBlob';
+import { useCallback, useState } from "react";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+import { Footer, Navbar, ScrollProgress, Splash } from "./components/layout";
+import { About, Contact, Education, Experience, Hero, Projects, Skills, Stack } from "./sections";
 
 const App = () => {
+  // splash timeline: the hero mounts (and plays its entrance) once the splash starts opening,
+  // and the navbar logo appears the moment the splash logo lands on it
+  const [revealed, setRevealed] = useState(false);
+  const [landed, setLanded] = useState(false);
+  const onReveal = useCallback(() => setRevealed(true), []);
+  const onDone = useCallback(() => setLanded(true), []);
+
   return (
-    <div className="bg-[#050414]">
+    <>
+      <Splash onReveal={onReveal} onDone={onDone} />
+      <ScrollProgress />
+      <Navbar ready={revealed} logoVisible={landed} />
 
-       <BlurBlob position={{ top: '35%', left: '20%' }} size={{ width: '30%', height: '40%' }} />
-
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
-      
-      <div className="relative pt-20">
-        <Navbar />
+      <main>
+        {revealed ? <Hero /> : <div aria-hidden className="h-[100svh]" />}
         <About />
+        <Stack />
         <Skills />
         <Experience />
-        <Work />
+        <Projects />
         <Education />
         <Contact />
-        <Footer />
-      </div>
+      </main>
 
-    </div>
+      <Footer />
+      <ToastContainer position="bottom-right" autoClose={3500} theme="light" />
+    </>
   );
 };
 
