@@ -52,7 +52,15 @@ const Splash = ({ onReveal, onDone }) => {
       });
       setPad(window.innerWidth >= 1024 ? 20 : window.innerWidth >= 640 ? 16 : 10);
     };
-    (document.fonts?.ready ?? Promise.resolve()).then(measure);
+    // fonts.ready alone can resolve before the logo font is even requested on a phone,
+    // so ask for it explicitly (and never wait more than 1.5s)
+    const fontLoaded = document.fonts
+      ? Promise.race([
+          document.fonts.load('italic 48px "Instrument Serif"', "tf").then(() => document.fonts.ready),
+          new Promise((r) => setTimeout(r, 1500)),
+        ]).catch(() => {})
+      : Promise.resolve();
+    fontLoaded.then(measure);
     window.addEventListener("resize", measure);
     return () => {
       alive = false;
@@ -83,6 +91,10 @@ const Splash = ({ onReveal, onDone }) => {
   const big = vw >= 1024 ? 2.3 : 1.9;
   const dx = target ? vw / 2 - (target.left + target.width / 2) : 0;
   const dy = target ? vh / 2 - (target.top + target.height / 2) : 0;
+  // The italic "f" overhangs its tight box, and mobile browsers clip a filtered (blurred)
+  // element to that box, cutting the letter. Pad the box on every side and pull it back by
+  // the same amount, so the glyph stays exactly where the navbar logo is.
+  const inset = target ? target.fontSize * 0.4 : 0;
 
   return (
     <AnimatePresence>
@@ -160,8 +172,9 @@ const Splash = ({ onReveal, onDone }) => {
             <motion.span
               className="absolute block font-serif italic leading-none tracking-[-0.1em] text-white"
               style={{
-                left: target.left,
-                top: target.top,
+                left: target.left - inset,
+                top: target.top - inset,
+                padding: inset,
                 fontSize: target.fontSize,
                 transformOrigin: "50% 50%",
               }}
