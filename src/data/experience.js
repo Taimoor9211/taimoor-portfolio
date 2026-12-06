@@ -1,9 +1,28 @@
 import nodejsLogo from "../assets/images/tech/nodejs.png";
 import reactjsLogo from "../assets/images/tech/reactjs.png";
+import mongodbLogo from "../assets/images/tech/mongodb.png";
 import digiskillsLogo from "../assets/images/companies/digiskil.png";
 
 // Newest first
 export const experiences = [
+  {
+    id: "spark-solutionz",
+    logo: mongodbLogo,
+    role: "MERN Stack Developer",
+    company: "Spark Solutionz",
+    date: "Dec 2026 — Present",
+    desc: "Hired full‑time by Spark Solutionz after my internship. Currently working on Neco Alliance, a USA‑based client project, building features across the MERN stack: React interfaces, Node.js/Express APIs and MongoDB data models.",
+    skills: ["MongoDB", "Express", "React", "Node.js", "REST APIs", "Git"],
+  },
+  {
+    id: "spark-solutionz-intern",
+    logo: reactjsLogo,
+    role: "MERN Stack Intern",
+    company: "Spark Solutionz",
+    date: "Jul 2026 — Dec 2026",
+    desc: "Completed a government‑sponsored MERN stack internship (14 July – 13 December 2026). Built full‑stack features with React, Node.js, Express and MongoDB, worked with REST APIs and Git in a team, and earned a full‑time offer at the end.",
+    skills: ["MongoDB", "Express", "React", "Node.js", "REST APIs", "Git"],
+  },
   {
     id: "digiskills",
     logo: digiskillsLogo,

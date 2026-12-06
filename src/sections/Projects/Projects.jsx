@@ -1,62 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { projects } from "../../data";
-import { SectionHeading, SectionShell } from "../../components/ui";
+import { SectionHeading, SectionShell, SlideDots } from "../../components/ui";
 import useElementWidth from "../../hooks/useElementWidth";
 import useMediaQuery from "../../hooks/useMediaQuery";
-import { cn } from "../../utils/cn";
 import ProjectSlide from "./ProjectSlide";
 import { getSizes, getSlot, loopOffset, stageHeight } from "./sliderLayout";
 
 const AUTOPLAY_MS = 6000;
 const SWIPE_PX = 50;
 const total = projects.length;
-
-const ArrowButton = ({ dir, onClick }) => {
-  const Icon = dir === "prev" ? ChevronLeft : ChevronRight;
-  return (
-    <motion.button
-      type="button"
-      whileHover={{ scale: 1.08 }}
-      whileTap={{ scale: 0.92 }}
-      onClick={onClick}
-      aria-label={dir === "prev" ? "Previous project" : "Next project"}
-      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-white/50 sm:h-12 sm:w-12 text-white transition-colors hover:border-white hover:bg-white hover:text-ember"
-    >
-      <Icon className="h-5 w-5" />
-    </motion.button>
-  );
-};
-
-/** Dots under the slider; the open one stretches into a bar that fills while autoplay counts down. */
-const Pagination = ({ active, playing, onSelect }) => (
-  <div className="flex items-center gap-1.5 sm:gap-2">
-    {projects.map((p, i) => (
-      <button
-        key={p.id}
-        type="button"
-        onClick={() => onSelect(i)}
-        aria-label={`Show ${p.title}`}
-        aria-current={i === active}
-        className={cn(
-          "relative h-2 overflow-hidden rounded-full transition-all duration-500",
-          i === active ? "w-12 bg-white/35" : "w-2 bg-white/45 hover:bg-white"
-        )}
-      >
-        {i === active && (
-          <motion.span
-            key={`${active}-${playing}`}
-            className="absolute inset-y-0 left-0 rounded-full bg-white"
-            initial={{ width: playing ? "0%" : "100%" }}
-            animate={{ width: "100%" }}
-            transition={{ duration: playing ? AUTOPLAY_MS / 1000 : 0, ease: "linear" }}
-          />
-        )}
-      </button>
-    ))}
-  </div>
-);
 
 const Projects = () => {
   const [active, setActive] = useState(0);
@@ -134,10 +87,8 @@ const Projects = () => {
             })}
         </motion.div>
 
-        <div className="mt-12 flex items-center justify-center gap-3 sm:gap-8">
-          <ArrowButton dir="prev" onClick={() => go(-1)} />
-          <Pagination active={active} playing={playing} onSelect={setActive} />
-          <ArrowButton dir="next" onClick={() => go(1)} />
+        <div className="mt-12">
+          <SlideDots active={active} labels={projects.map((p) => p.title)} onSelect={setActive} />
         </div>
       </div>
     </SectionShell>

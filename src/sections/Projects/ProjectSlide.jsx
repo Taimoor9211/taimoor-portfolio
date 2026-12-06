@@ -53,6 +53,8 @@ const SeamBadge = ({ project, size, style }) => (
 const ProjectSlide = ({ project, index, total, d, slot, sizes, horizontal, onSelect }) => {
   const open = d === 0;
   const near = Math.abs(d) === 1;
+  const far = Math.abs(d) >= 3; // the tiny card at the very end, "coming from far away"
+  const sliver = horizontal && Math.abs(d) >= 4; // the short white line at the very end: just a hint of more
   const { width: w, height: h } = slot;
   const imageH = Math.round(sizes.w * 0.56); // image height of the vertical open card
   const { details: DETAILS_SHARE, image: IMAGE_START } = shares(sizes.w);
@@ -101,11 +103,19 @@ const ProjectSlide = ({ project, index, total, d, slot, sizes, horizontal, onSel
         "bg-[linear-gradient(150deg,#6E1C04_0%,#A8320A_42%,#D9500C_100%)] ring-1 ring-white/20",
         "shadow-[0_34px_70px_-30px_rgba(60,10,0,0.85),inset_0_1px_0_rgba(255,255,255,0.25)]",
         open ? "rounded-[1.75rem]" : "rounded-[1.25rem] transition-shadow duration-500 hover:shadow-[0_26px_50px_-20px_rgba(60,10,0,0.9)]",
-        slot.opacity === 0 && "pointer-events-none"
+        slot.opacity === 0 && "pointer-events-none",
+        // the line at the end: plain white, no shadow or ring, and its picture fades away
+        sliver && "!bg-none !bg-white/80 !shadow-none !ring-0"
       )}
     >
       {/* everything except the seam badge is clipped to the rounded corners */}
-      <div className={cn("absolute inset-0 overflow-hidden", open ? "rounded-[1.75rem]" : "rounded-[1.25rem]")}>
+      <div
+        className={cn(
+          "absolute inset-0 overflow-hidden transition-opacity duration-500",
+          open ? "rounded-[1.75rem]" : "rounded-[1.25rem]",
+          sliver && "opacity-0"
+        )}
+      >
         {/* texture + warm glow on the ember */}
         <span aria-hidden className="pointer-events-none absolute inset-0 bg-dots-white opacity-[0.1]" />
         <span
@@ -169,7 +179,7 @@ const ProjectSlide = ({ project, index, total, d, slot, sizes, horizontal, onSel
 
         {/* peek label */}
         <AnimatePresence>
-          {!open && (
+          {!open && !sliver && (
             <motion.div
               key="label"
               initial={{ opacity: 0 }}
@@ -177,7 +187,7 @@ const ProjectSlide = ({ project, index, total, d, slot, sizes, horizontal, onSel
               exit={{ opacity: 0, transition: { duration: 0.1 } }}
               className={cn(
                 "pointer-events-none absolute flex items-center text-white",
-                horizontal ? "inset-x-0 bottom-0 flex-col gap-3 pb-4" : "inset-0 justify-between gap-3 px-4"
+                horizontal ? cn("inset-x-0 bottom-0 flex-col", far ? "gap-2 pb-3" : "gap-3 pb-4") : "inset-0 justify-between gap-3 px-4"
               )}
             >
               {horizontal ? (
@@ -185,13 +195,13 @@ const ProjectSlide = ({ project, index, total, d, slot, sizes, horizontal, onSel
                   <span
                     className={cn(
                       "rotate-180 whitespace-nowrap font-display uppercase tracking-wide [writing-mode:vertical-rl]",
-                      near ? "text-xl" : "text-base"
+                      near ? "text-xl" : far ? "text-xs" : "text-base"
                     )}
                   >
                     {project.title}
                   </span>
-                  <span className="grid h-8 w-8 place-items-center rounded-full border border-white/50 bg-white/15 transition-colors group-hover:bg-white group-hover:text-ember">
-                    <ArrowUpRight className="h-4 w-4" />
+                  <span className={cn("grid place-items-center rounded-full border border-white/50 bg-white/15 transition-colors group-hover:bg-white group-hover:text-ember", far ? "h-6 w-6" : "h-8 w-8")}>
+                    <ArrowUpRight className={far ? "h-3 w-3" : "h-4 w-4"} />
                   </span>
                 </>
               ) : (
@@ -203,7 +213,7 @@ const ProjectSlide = ({ project, index, total, d, slot, sizes, horizontal, onSel
                     {near && <span className="block truncate text-[11px] text-white/80">{project.category}</span>}
                   </span>
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/50 bg-white/15">
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className={far ? "h-3 w-3" : "h-4 w-4"} />
                   </span>
                 </>
               )}

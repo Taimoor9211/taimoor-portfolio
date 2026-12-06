@@ -73,15 +73,22 @@ const ProjectDetails = ({ project, index, total, compact = false, tight = false 
         <span className="relative">Live demo</span>
         <ArrowUpRight className="relative h-4 w-4 text-ember transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </a>
-      <a
-        href={project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${project.title} source code on GitHub`}
-        className="grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-white/10 text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-ember sm:h-12 sm:w-12"
-      >
-        <FaGithub className="h-[18px] w-[18px]" />
-      </a>
+      {project.github ? (
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.title} source code on GitHub`}
+          className="grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-white/10 text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-ember sm:h-12 sm:w-12"
+        >
+          <FaGithub className="h-[18px] w-[18px]" />
+        </a>
+      ) : (
+        // company work: the code is private, so say so instead of a GitHub link
+        <span className="inline-flex h-11 items-center rounded-full border border-white/40 bg-white/10 px-4 text-[11px] font-semibold uppercase tracking-[0.1em] text-white/90 backdrop-blur sm:h-12">
+          Client project
+        </span>
+      )}
     </motion.div>
   </motion.div>
 );

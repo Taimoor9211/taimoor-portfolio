@@ -7,3 +7,4 @@ export { default as Logo } from "./Logo";
 export { default as TechList } from "./TechList";
 export { default as Tilt3D } from "./Tilt3D";
 export { default as SectionShell } from "./SectionShell";
+export { default as SlideDots } from "./SlideDots";

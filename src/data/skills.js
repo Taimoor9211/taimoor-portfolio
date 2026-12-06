@@ -113,3 +113,48 @@ export const coreStack = [
   { letter: "R", name: "React", logo: reactjsLogo },
   { letter: "N", name: "Node.js", logo: nodejsLogo },
 ];
+
+// One-line note for every tool, shown on its card in the toolkit slider
+const skillNotes = {
+  "React JS": "Component-driven UIs with hooks and a fast render cycle.",
+  Redux: "Predictable global state for larger React apps.",
+  TypeScript: "Typed JavaScript that catches bugs before they ship.",
+  JavaScript: "The language of the web, front to back.",
+  "Tailwind CSS": "Utility-first styling for quick, consistent layouts.",
+  "Material UI": "Ready-made React components in Material Design.",
+  Bootstrap: "Responsive grid and components out of the box.",
+  HTML: "Semantic, accessible page structure.",
+  CSS: "Layouts, animation and responsive design.",
+  "Node JS": "JavaScript on the server for fast, scalable APIs.",
+  "Express JS": "Minimal Node framework for routes and middleware.",
+  "REST APIs": "Clean, documented endpoints between client and server.",
+  "Spring Boot": "Production-ready Java services with little setup.",
+  Firebase: "Auth, hosting and realtime data in one platform.",
+  MongoDB: "Flexible document database for modern apps.",
+  PostgreSQL: "Robust relational data with powerful queries.",
+  MySQL: "Reliable, widely used relational database.",
+  Firestore: "Realtime NoSQL documents that sync across clients.",
+  Flutter: "Native-feeling iOS and Android apps from one codebase.",
+  "Firebase Auth": "Secure sign-in with email, Google and more.",
+  Git: "Version control for every line of code.",
+  GitHub: "Code hosting, reviews and collaboration.",
+  Vercel: "Instant deploys and previews for frontend apps.",
+  Netlify: "Continuous deployment for static sites and SPAs.",
+  Postman: "Designing, testing and documenting APIs.",
+  "VS Code": "The everyday editor, tuned with extensions.",
+  Figma: "Interface design, prototypes and hand-off.",
+  Python: "Scripting, automation and quick problem solving.",
+  Java: "Object-oriented foundations and backend services.",
+  "C#": "Typed, modern language for .NET applications.",
+  "C++": "Performance-minded programming and algorithms.",
+  C: "Low-level fundamentals: memory, pointers and logic.",
+};
+
+// Every tool once (by name), with its category, for the toolkit slider
+export const toolkit = Array.from(
+  new Map(
+    skillCategories.flatMap((c) =>
+      c.skills.map((s) => [s.name, { ...s, category: c.title, note: skillNotes[s.name] ?? c.blurb }])
+    )
+  ).values()
+);
