@@ -2,6 +2,7 @@ import pakAgroWebsiteImg from "../assets/images/projects/pakagro-website.png";
 import pakAgroPosImg from "../assets/images/projects/pakagro-pos.png";
 import pakAgroEmsImg from "../assets/images/projects/pakagro-ems.png";
 import pakAgroAdminImg from "../assets/images/projects/pakagro-admin.svg";
+import postYourJobImg from "../assets/images/projects/post-your-job.png";
 import rayOfHopeImg from "../assets/images/projects/rayofhope.png";
 import stylishImg from "../assets/images/projects/stylish.png";
 import weatherImg from "../assets/images/projects/Weather.png";
@@ -14,16 +15,17 @@ import weatherClassicImg from "../assets/images/projects/we.png";
 import harperImg from "../assets/images/projects/harpar.png";
 
 export const projects = [
+  // The slider opens on the first project; the rest follow to its right in this order.
   // Pak Agro: live company systems built at Spark Solutionz (private code, so no GitHub link)
   {
-    id: "pak-agro-website",
-    title: "Pak Agro",
-    category: "Company Website & Store",
+    id: "pak-agro-ems",
+    title: "Pak Agro EMS",
+    category: "Employee Management",
     description:
-      "Live storefront for Pak Agro: crop-wise product catalogue, cart, wishlist, coupons, Raast / Easypaisa / JazzCash checkout and order tracking, plus blog, news and gallery.",
-    image: pakAgroWebsiteImg,
-    tags: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
-    live: "https://pakagrofertilizers.com/",
+      "HR system for staff records, attendance with biometric devices, leave approvals, payroll and payslips, loans, fleet trips and fuel, with role-based access and audit logs.",
+    image: pakAgroEmsImg,
+    tags: ["React", "Node.js", "Express", "MongoDB", "RBAC"],
+    live: "https://ems.pakagrofertilizers.com/",
   },
   {
     id: "pak-agro-pos",
@@ -36,14 +38,25 @@ export const projects = [
     live: "https://mall.pakagrofertilizers.com/",
   },
   {
-    id: "pak-agro-ems",
-    title: "Pak Agro EMS",
-    category: "Employee Management",
+    id: "pak-agro-website",
+    title: "Pak Agro",
+    category: "Company Website & Store",
     description:
-      "HR system for staff records, attendance with biometric devices, leave approvals, payroll and payslips, loans, fleet trips and fuel, with role-based access and audit logs.",
-    image: pakAgroEmsImg,
-    tags: ["React", "Node.js", "Express", "MongoDB", "RBAC"],
-    live: "https://ems.pakagrofertilizers.com/",
+      "Live storefront for Pak Agro: crop-wise product catalogue, cart, wishlist, coupons, Raast / Easypaisa / JazzCash checkout and order tracking, plus blog, news and gallery.",
+    image: pakAgroWebsiteImg,
+    tags: ["React", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
+    live: "https://pakagrofertilizers.com/",
+  },
+  // UI only, for a UK client
+  {
+    id: "post-your-job",
+    title: "Post Your Job",
+    category: "UK Marketplace",
+    description:
+      "Frontend UI for a UK marketplace where people post a job and get matched with verified providers.",
+    image: postYourJobImg,
+    tags: ["React", "Vite", "Tailwind CSS"],
+    live: "https://post-your-job.vercel.app/",
   },
   {
     id: "pak-agro-admin",

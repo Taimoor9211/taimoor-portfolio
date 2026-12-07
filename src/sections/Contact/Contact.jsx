@@ -26,7 +26,7 @@ const Contact = () => {
           email: f.user_email.value,
           subject: f.subject.value,
           message: f.message.value,
-          time: new Date().toLocaleString(),
+          time: new Date().toLocaleString("en-GB", { timeZone: "Asia/Karachi", dateStyle: "medium", timeStyle: "short" }),
         },
         emailConfig.publicKey
       );

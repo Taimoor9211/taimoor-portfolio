@@ -1,70 +1,115 @@
-import { useCallback, useEffect, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { toolkit } from "../../data";
 import { SlideDots } from "../../components/ui";
 import useElementWidth from "../../hooks/useElementWidth";
 import { loopOffset } from "../Projects/sliderLayout";
 import SkillCard from "./SkillCard";
+import { getLayout, SCALES } from "./toolkitLayout";
 
-const AUTOPLAY_MS = 2800;
-const SWIPE_PX = 50;
-const GAP = 18;
-const SCALES = [1.1, 0.9, 0.78]; // middle card, first and second neighbours
+const AUTOPLAY_MS = 3200;
+const SWIPE_PX = 40;
+const MAX_FLICK = 3; // most cards one flick can travel
+const GLIDE = { type: "tween", duration: 1.1, ease: [0.65, 0, 0.35, 1] }; // autoplay
+const SPRING = { type: "spring", stiffness: 120, damping: 22, restDelta: 0.0005, restSpeed: 0.005 }; // user input
 const total = toolkit.length;
+const labels = toolkit.map((s) => s.name);
 
-/** Card size and how many neighbours fit on each side for the available width. */
-const getLayout = (width) => {
-  const w = width >= 640 ? 260 : Math.round(Math.min(250, width * 0.66));
-  const h = Math.round(w * 1.46);
-  const visible = width >= 1100 ? 2 : 1;
-  return { w, h, visible };
-};
+const arrowClass =
+  "grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-white/15 text-white transition duration-300 hover:bg-white hover:text-ember active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
-/** Where the card `d` steps from the middle sits. */
-const getSlot = (d, { w, visible }) => {
-  const a = Math.abs(d);
-  const clamped = Math.min(a, visible + 1);
-  const half = (k) => (w * SCALES[Math.min(k, 2)]) / 2;
-  let x = 0;
-  for (let k = 1; k <= clamped; k++) x += half(k - 1) + GAP + half(k);
-  return {
-    d,
-    x: Math.sign(d) * x,
-    scale: SCALES[Math.min(a, 2)],
-    opacity: a > visible ? 0 : a === 0 ? 1 : 0.92,
-    zIndex: 10 - a,
-  };
-};
-
-/** Coverflow slider with one glass card per tool; it keeps moving on its own until hovered. */
+/**
+ * Coverflow slider with one glass card per tool. Everything follows a single number, `pos`
+ * (2.5 = halfway between cards 2 and 3; it never wraps, so the loop has no seam). Autoplay,
+ * arrows and dragging all just move that number, so they blend without jumps.
+ */
 const ToolkitSlider = () => {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const [stageRef, width] = useElementWidth();
   const inView = useInView(stageRef, { amount: 0.4 });
-  const playing = inView && !hovered;
+  const reduceMotion = useReducedMotion();
+  const playing = inView && !hovered && !dragging && !reduceMotion;
 
-  const go = useCallback((step) => setActive((a) => (a + step + total) % total), []);
+  const pos = useMotionValue(0);
+  const willChange = useMotionValue("auto"); // GPU layers only while moving, so text is sharp at rest
+  const target = useRef(0);
+  const lastMove = useRef(0);
+  const dragStart = useRef(0);
+  const didDrag = useRef(false);
+
+  const layout = useMemo(() => getLayout(width || 1000), [width]);
+
+  useMotionValueEvent(pos, "change", (p) => setActive(((Math.round(p) % total) + total) % total));
+
+  const moveTo = useCallback(
+    (next, transition = SPRING) => {
+      target.current = next;
+      pos.stop();
+      if (reduceMotion) {
+        pos.set(next);
+        willChange.set("auto");
+        return;
+      }
+      willChange.set("transform, opacity");
+      animate(pos, next, { ...transition, onComplete: () => willChange.set("auto") });
+    },
+    [pos, willChange, reduceMotion]
+  );
+
+  const go = useCallback((step, transition) => moveTo(target.current + step, transition), [moveTo]);
+
+  /** Brings card `i` to the middle the short way round. */
+  const select = useCallback((i) => go(loopOffset(i, target.current, total)), [go]);
+
+  // the click that ends a drag must not select the card under the pointer
+  const onCardClick = useCallback((i) => !didDrag.current && select(i), [select]);
 
   useEffect(() => {
     if (!playing) return;
-    const t = setTimeout(() => go(1), AUTOPLAY_MS);
+    const t = setTimeout(() => go(1, GLIDE), AUTOPLAY_MS);
     return () => clearTimeout(t);
   }, [playing, active, go]);
 
-  const layout = getLayout(width || 1000);
-  const current = toolkit[active];
+  const onPan = (_, { offset }) => {
+    // picked up here because framer-motion fires onPanStart a frame after the first onPan
+    if (!didDrag.current) {
+      didDrag.current = true;
+      pos.stop();
+      dragStart.current = pos.get();
+      willChange.set("transform, opacity");
+      setDragging(true);
+    }
+    lastMove.current = performance.now();
+    pos.set(dragStart.current - offset.x / layout.step);
+  };
+
+  const onPanEnd = (_, { offset, velocity }) => {
+    // holding still before letting go is not a flick
+    const speed = performance.now() - lastMove.current > 80 ? 0 : -velocity.x / layout.step; // cards per second
+    const from = Math.round(dragStart.current);
+    const now = pos.get();
+    const flick = speed * 0.15;
+    let next = Math.round(now + Math.max(-MAX_FLICK, Math.min(MAX_FLICK, flick)));
+    // a short but deliberate swipe still moves one card
+    if (next === from && Math.abs(offset.x) > SWIPE_PX && Math.abs(flick) < 0.5) next = from - Math.sign(offset.x);
+    moveTo(next, { ...SPRING, velocity: speed });
+    setDragging(false);
+  };
 
   return (
-    <div>
+    <div
+      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+    >
       {/* stage */}
       <motion.div
         ref={stageRef}
-        onPanEnd={(_, info) => {
-          if (Math.abs(info.offset.x) > SWIPE_PX) go(info.offset.x < 0 ? 1 : -1);
-        }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        onPointerDownCapture={() => (didDrag.current = false)}
+        onPan={onPan}
+        onPanEnd={onPanEnd}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") go(1);
           if (e.key === "ArrowLeft") go(-1);
@@ -72,8 +117,8 @@ const ToolkitSlider = () => {
         tabIndex={0}
         role="region"
         aria-roledescription="carousel"
-        aria-label={`Skills: ${current.name}, ${active + 1} of ${total}`}
-        className="relative select-none outline-none [touch-action:pan-y]"
+        aria-label={`Skills: ${labels[active]}, ${active + 1} of ${total}`}
+        className="relative cursor-grab select-none rounded-3xl outline-none [touch-action:pan-y] focus-visible:ring-2 focus-visible:ring-white/60 active:cursor-grabbing"
         style={{ height: layout.h * SCALES[0] + 24 }}
       >
         {width > 0 &&
@@ -83,16 +128,25 @@ const ToolkitSlider = () => {
               skill={skill}
               index={i}
               total={total}
-              slot={getSlot(loopOffset(i, active, total), layout)}
-              width={layout.w}
-              height={layout.h}
-              onSelect={setActive}
+              open={i === active}
+              pos={pos}
+              willChange={willChange}
+              layout={layout}
+              onSelect={onCardClick}
             />
           ))}
       </motion.div>
 
-      <div className="mt-10">
-        <SlideDots active={active} labels={toolkit.map((s) => s.name)} onSelect={setActive} />
+      <div className="mt-8 flex items-center justify-center gap-5">
+        <button type="button" onClick={() => go(-1)} aria-label="Previous skill" className={arrowClass}>
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <div className="w-32">
+          <SlideDots active={active} labels={labels} onSelect={select} />
+        </div>
+        <button type="button" onClick={() => go(1)} aria-label="Next skill" className={arrowClass}>
+          <ChevronRight className="h-5 w-5" />
+        </button>
       </div>
     </div>
   );
