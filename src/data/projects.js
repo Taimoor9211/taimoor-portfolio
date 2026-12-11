@@ -9,9 +9,6 @@ import weatherImg from "../assets/images/projects/Weather.png";
 import flatallyImg from "../assets/images/projects/Flatally.png";
 import furnsImg from "../assets/images/projects/furns.png";
 import typeformImg from "../assets/images/projects/Typeform.png";
-import todoImg from "../assets/images/projects/oDo.png";
-import calculatorImg from "../assets/images/projects/cal.png";
-import weatherClassicImg from "../assets/images/projects/we.png";
 import harperImg from "../assets/images/projects/harpar.png";
 
 export const projects = [
@@ -144,36 +141,5 @@ export const projects = [
     tags: ["HTML", "CSS"],
     github: "https://github.com/Taimoor9211/landing-page",
     live: "https://taimoorlandingpage.netlify.app/",
-  },
-  {
-    id: "weather-classic",
-    title: "Weather App",
-    category: "Utility App",
-    description:
-      "Search any city to see temperature, humidity and wind speed instantly with a simple, intuitive layout.",
-    image: weatherClassicImg,
-    tags: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/Taimoor9211/WeatherApp",
-    live: "https://taimoorweatherapp.netlify.app/",
-  },
-  {
-    id: "todo",
-    title: "ToDo App",
-    category: "Productivity",
-    description: "A lightweight task manager to add, complete and organise your daily to‑dos.",
-    image: todoImg,
-    tags: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/Taimoor9211/To-Do-List",
-    live: "https://taimoor9211.github.io/To-Do-List/",
-  },
-  {
-    id: "calculator",
-    title: "Calculator",
-    category: "Utility App",
-    description: "A clean calculator for everyday arithmetic with clear, delete and keyboard‑friendly controls.",
-    image: calculatorImg,
-    tags: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/Taimoor9211/Calculator",
-    live: "https://taimoorcalculator.netlify.app/",
   },
 ];

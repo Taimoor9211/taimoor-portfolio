@@ -8,3 +8,4 @@ export { default as TechList } from "./TechList";
 export { default as Tilt3D } from "./Tilt3D";
 export { default as SectionShell } from "./SectionShell";
 export { default as SlideDots } from "./SlideDots";
+export { default as TimelineNode } from "./TimelineNode";

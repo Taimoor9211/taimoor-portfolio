@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
-import { process, stackLayers } from "../../data";
-import { Reveal, SectionHeading, SectionShell, Tilt3D } from "../../components/ui";
+import { stackLayers } from "../../data";
+import { Reveal, SectionHeading, SectionShell } from "../../components/ui";
 import { cn } from "../../utils/cn";
 import IsoStack from "./IsoStack";
+import ProcessTimeline from "./ProcessTimeline";
 
 const Stack = () => {
   const ref = useRef(null);
@@ -77,21 +78,7 @@ const Stack = () => {
           </ol>
         </div>
 
-        {/* Process */}
-        <div className="mt-24 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {process.map((step, i) => (
-            <Reveal key={step.title} delay={i * 0.1} className="h-full">
-              <Tilt3D max={8} className="card group h-full overflow-hidden p-7">
-                <span className="block font-display text-6xl leading-none text-transparent [-webkit-text-stroke:1.5px_#F26A0C] [transform:translateZ(40px)]">
-                  0{i + 1}
-                </span>
-                <h3 className="mt-6 font-display text-3xl uppercase text-ink [transform:translateZ(30px)]">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted [transform:translateZ(20px)]">{step.desc}</p>
-                <span className="absolute bottom-0 left-0 h-1 w-0 bg-ember transition-all duration-500 group-hover:w-full" />
-              </Tilt3D>
-            </Reveal>
-          ))}
-        </div>
+        <ProcessTimeline />
       </div>
     </SectionShell>
   );

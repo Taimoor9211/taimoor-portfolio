@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { toolkit } from "../../data";
 import { SlideDots } from "../../components/ui";
 import useElementWidth from "../../hooks/useElementWidth";
@@ -16,13 +15,10 @@ const SPRING = { type: "spring", stiffness: 120, damping: 22, restDelta: 0.0005,
 const total = toolkit.length;
 const labels = toolkit.map((s) => s.name);
 
-const arrowClass =
-  "grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-white/15 text-white transition duration-300 hover:bg-white hover:text-ember active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-
 /**
  * Coverflow slider with one glass card per tool. Everything follows a single number, `pos`
  * (2.5 = halfway between cards 2 and 3; it never wraps, so the loop has no seam). Autoplay,
- * arrows and dragging all just move that number, so they blend without jumps.
+ * dots, keys and dragging all just move that number, so they blend without jumps.
  */
 const ToolkitSlider = () => {
   const [active, setActive] = useState(0);
@@ -137,16 +133,10 @@ const ToolkitSlider = () => {
           ))}
       </motion.div>
 
-      <div className="mt-8 flex items-center justify-center gap-5">
-        <button type="button" onClick={() => go(-1)} aria-label="Previous skill" className={arrowClass}>
-          <ChevronLeft className="h-5 w-5" />
-        </button>
+      <div className="mt-8 flex justify-center">
         <div className="w-32">
           <SlideDots active={active} labels={labels} onSelect={select} />
         </div>
-        <button type="button" onClick={() => go(1)} aria-label="Next skill" className={arrowClass}>
-          <ChevronRight className="h-5 w-5" />
-        </button>
       </div>
     </div>
   );
